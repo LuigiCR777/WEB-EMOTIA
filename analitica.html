@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Emotia | Analítica IA</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <style>
+    body { background:#f4f7fc; }
+
+    .sidebar {
+      min-height:100vh;
+      background:linear-gradient(180deg,#4f46e5,#7c3aed);
+      color:white;
+    }
+
+    .sidebar a {
+      color:white;
+      text-decoration:none;
+      display:block;
+      padding:12px 20px;
+      border-radius:10px;
+      margin-bottom:8px;
+    }
+
+    .sidebar a:hover,
+    .sidebar a.active {
+      background:rgba(255,255,255,0.18);
+    }
+
+    .card-custom {
+      border:none;
+      border-radius:18px;
+      box-shadow:0 8px 20px rgba(0,0,0,0.08);
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container-fluid">
+  <div class="row">
+
+    <div class="col-md-3 col-lg-2 sidebar p-4">
+      <h3 class="fw-bold mb-4">🧠 Emotia</h3>
+
+      <a href="dashboard.html">
+        <i class="bi bi-speedometer2 me-2"></i> Dashboard
+      </a>
+
+      <a href="usuarios.html">
+        <i class="bi bi-people-fill me-2"></i> Usuarios
+      </a>
+
+      <a href="resultados.html">
+        <i class="bi bi-clipboard2-pulse-fill me-2"></i> Resultados
+      </a>
+
+      <a href="analitica.html" class="active">
+        <i class="bi bi-bar-chart-line-fill me-2"></i> Analítica IA
+      </a>
+
+      <a href="reportes.html">
+        <i class="bi bi-file-earmark-text-fill me-2"></i> Reportes
+      </a>
+
+      <a href="index.html" class="mt-4">
+        <i class="bi bi-box-arrow-left me-2"></i> Salir
+      </a>
+    </div>
+
+    <main class="col-md-9 col-lg-10 p-4">
+
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+          <h2 class="fw-bold mb-0">Analítica de Inteligencia Artificial</h2>
+          <p class="text-muted mb-0">Resumen de emociones detectadas por FER</p>
+        </div>
+
+        <button class="btn btn-primary" onclick="cargarAnalitica()">
+          <i class="bi bi-arrow-clockwise me-1"></i>
+          Actualizar
+        </button>
+      </div>
+
+      <div id="alertaAnalitica"></div>
+
+      <div class="row g-4 mb-4">
+
+        <div class="col-md-3">
+          <div class="card card-custom p-3">
+            <p class="text-muted mb-1">Total análisis</p>
+            <h2 class="fw-bold" id="totalAnalisis">0</h2>
+          </div>
+        </div>
+
+        <div class="col-md-3">
+          <div class="card card-custom p-3">
+            <p class="text-muted mb-1">Emoción predominante</p>
+            <h4 class="fw-bold" id="emocionTop">-</h4>
+          </div>
+        </div>
+
+        <div class="col-md-3">
+          <div class="card card-custom p-3">
+            <p class="text-muted mb-1">Neutral</p>
+            <h2 class="fw-bold" id="totalNeutral">0</h2>
+          </div>
+        </div>
+
+        <div class="col-md-3">
+          <div class="card card-custom p-3">
+            <p class="text-muted mb-1">Tristeza</p>
+            <h2 class="fw-bold" id="totalTristeza">0</h2>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="row g-4 mb-4">
+
+        <div class="col-lg-6">
+          <div class="card card-custom">
+            <div class="card-header bg-white border-0">
+              <h5 class="fw-bold mb-0">Distribución de emociones</h5>
+            </div>
+            <div class="card-body">
+              <canvas id="graficoEmociones"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-6">
+          <div class="card card-custom">
+            <div class="card-header bg-white border-0">
+              <h5 class="fw-bold mb-0">Cantidad por emoción</h5>
+            </div>
+            <div class="card-body">
+              <canvas id="graficoBarras"></canvas>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="card card-custom">
+
+        <div class="card-header bg-white border-0 p-4">
+          <div class="row g-3 align-items-center">
+
+            <div class="col-md-8">
+              <input
+                type="text"
+                id="buscarAnalitica"
+                class="form-control"
+                placeholder="Buscar por emoción detectada..."
+              >
+            </div>
+
+            <div class="col-md-4 text-md-end">
+              <span class="badge bg-primary fs-6">
+                Registros: <span id="totalRegistrosTabla">0</span>
+              </span>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="card-body">
+
+          <div class="table-responsive">
+            <table class="table table-hover align-middle">
+              <thead class="table-light">
+                <tr>
+                  <th>ID</th>
+                  <th>ID Respuesta</th>
+                  <th>Emoción detectada</th>
+                  <th>Probabilidades</th>
+                  <th>Fecha / Timestamp</th>
+                </tr>
+              </thead>
+
+              <tbody id="tablaAnalitica">
+                <tr>
+                  <td colspan="5" class="text-center text-muted py-4">
+                    Cargando analítica...
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+        </div>
+
+      </div>
+
+    </main>
+
+  </div>
+</div>
+
+
+
+<script src="js/analitica.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

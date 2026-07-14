@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emotia | Panel Administrativo</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+    <style>
+        body{
+            background:#f4f7fc;
+        }
+
+        .hero{
+            background:linear-gradient(135deg,#4f46e5,#7c3aed);
+            color:white;
+            padding:100px 0;
+        }
+
+        .card-feature{
+            transition:.3s;
+            border:none;
+            border-radius:15px;
+        }
+
+        .card-feature:hover{
+            transform:translateY(-8px);
+            box-shadow:0 10px 25px rgba(0,0,0,.15);
+        }
+
+        footer{
+            background:#212529;
+            color:white;
+        }
+    </style>
+
+</head>
+
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow">
+    <div class="container">
+
+        <a class="navbar-brand fw-bold" href="#">
+            🧠 Emotia Admin
+        </a>
+
+        <button class="navbar-toggler" type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#menu">
+
+            <span class="navbar-toggler-icon"></span>
+
+        </button>
+
+        <div class="collapse navbar-collapse" id="menu">
+
+            <ul class="navbar-nav ms-auto">
+
+                <li class="nav-item">
+                    <a class="nav-link active" href="#">Inicio</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="#">Características</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="#">Acerca de</a>
+                </li>
+
+                <li class="nav-item">
+                    <a href="session.html" class="btn btn-primary ms-3">
+                        Iniciar sesión
+                    </a>
+                </li>
+
+            </ul>
+
+        </div>
+
+    </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+
+    <div class="container text-center">
+
+        <h1 class="display-4 fw-bold">
+            Plataforma Administrativa Emotia
+        </h1>
+
+        <p class="lead mt-3">
+            Sistema inteligente para el monitoreo y análisis emocional
+            de estudiantes mediante Inteligencia Artificial.
+        </p>
+
+        <div class="mt-4">
+
+            <a href="session.html" class="btn btn-light btn-lg me-3">
+                <i class="bi bi-box-arrow-in-right"></i>
+                Acceder
+            </a>
+
+            <a href="#funciones" class="btn btn-outline-light btn-lg">
+                Conocer más
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- Funciones -->
+<section id="funciones" class="py-5">
+
+    <div class="container">
+
+        <div class="text-center mb-5">
+
+            <h2 class="fw-bold">
+                Funciones del Administrador
+            </h2>
+
+            <p class="text-muted">
+                Administra toda la información del sistema Emotia desde un solo lugar.
+            </p>
+
+        </div>
+
+        <div class="row g-4">
+
+            <div class="col-md-4">
+
+                <div class="card card-feature h-100">
+
+                    <div class="card-body text-center">
+
+                        <i class="bi bi-people-fill display-3 text-primary"></i>
+
+                        <h4 class="mt-3">
+                            Usuarios
+                        </h4>
+
+                        <p>
+                            Consulta, administra y supervisa los usuarios registrados en la plataforma.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-4">
+
+                <div class="card card-feature h-100">
+
+                    <div class="card-body text-center">
+
+                        <i class="bi bi-clipboard2-pulse-fill display-3 text-success"></i>
+
+                        <h4 class="mt-3">
+                            Resultados
+                        </h4>
+
+                        <p>
+                            Visualiza los resultados de los test PHQ-9, GAD-7 y DASS-21.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-4">
+
+                <div class="card card-feature h-100">
+
+                    <div class="card-body text-center">
+
+                        <i class="bi bi-bar-chart-line-fill display-3 text-danger"></i>
+
+                        <h4 class="mt-3">
+                            Analítica IA
+                        </h4>
+
+                        <p>
+                            Revisa estadísticas y emociones detectadas por los modelos de Inteligencia Artificial.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- Información -->
+<section class="py-5 bg-white">
+
+    <div class="container">
+
+        <div class="row align-items-center">
+
+            <div class="col-lg-6">
+
+                <h2 class="fw-bold">
+                    ¿Qué es Emotia?
+                </h2>
+
+                <p class="text-muted mt-3">
+
+                    Emotia es una plataforma inteligente desarrollada para apoyar
+                    la detección temprana de estados emocionales asociados a la ansiedad,
+                    depresión y estrés mediante cuestionarios psicológicos e
+                    Inteligencia Artificial aplicada al reconocimiento facial.
+
+                </p>
+
+            </div>
+
+            <div class="col-lg-6 text-center">
+
+                <i class="bi bi-heart-pulse-fill"
+                    style="font-size:180px;color:#7c3aed;">
+                </i>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- Footer -->
+<footer class="py-4">
+
+    <div class="container text-center">
+
+        <p class="mb-1 fw-bold">
+            Emotia - Plataforma Inteligente de Bienestar Emocional
+        </p>
+
+        <small>
+            © 2026 Todos los derechos reservados.
+        </small>
+
+    </div>
+
+</footer>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

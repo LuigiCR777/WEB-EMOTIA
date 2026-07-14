@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Emotia | Usuarios</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+  <style>
+    body { background: #f4f7fc; }
+
+    .sidebar {
+      min-height: 100vh;
+      background: linear-gradient(180deg, #4f46e5, #7c3aed);
+      color: white;
+    }
+
+    .sidebar a {
+      color: white;
+      text-decoration: none;
+      display: block;
+      padding: 12px 20px;
+      border-radius: 10px;
+      margin-bottom: 8px;
+    }
+
+    .sidebar a:hover,
+    .sidebar a.active {
+      background: rgba(255,255,255,0.18);
+    }
+
+    .card-custom {
+      border: none;
+      border-radius: 18px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container-fluid">
+  <div class="row">
+
+    <div class="col-md-3 col-lg-2 sidebar p-4">
+      <h3 class="fw-bold mb-4">🧠 Emotia</h3>
+
+      <a href="dashboard.html">
+        <i class="bi bi-speedometer2 me-2"></i> Dashboard
+      </a>
+
+      <a href="usuarios.html" class="active">
+        <i class="bi bi-people-fill me-2"></i> Usuarios
+      </a>
+
+      <a href="resultados.html">
+        <i class="bi bi-clipboard2-pulse-fill me-2"></i> Resultados
+      </a>
+
+      <a href="analitica.html">
+        <i class="bi bi-bar-chart-line-fill me-2"></i> Analítica IA
+      </a>
+
+      <a href="reportes.html">
+        <i class="bi bi-file-earmark-text-fill me-2"></i> Reportes
+      </a>
+
+      <a href="index.html" class="mt-4">
+        <i class="bi bi-box-arrow-left me-2"></i> Salir
+      </a>
+    </div>
+
+    <main class="col-md-9 col-lg-10 p-4">
+
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+          <h2 class="fw-bold mb-0">Usuarios registrados</h2>
+          <p class="text-muted mb-0">Listado general de usuarios de Emotia</p>
+        </div>
+
+        <button class="btn btn-primary" onclick="cargarUsuarios()">
+          <i class="bi bi-arrow-clockwise me-1"></i>
+          Actualizar
+        </button>
+      </div>
+
+      <div class="card card-custom">
+
+        <div class="card-header bg-white border-0 p-4">
+          <div class="row g-3 align-items-center">
+
+            <div class="col-md-8">
+              <input
+                type="text"
+                id="buscarUsuario"
+                class="form-control"
+                placeholder="Buscar por nombre, apellido, usuario, correo o teléfono..."
+              >
+            </div>
+
+            <div class="col-md-4 text-md-end">
+              <span class="badge bg-primary fs-6">
+                Total: <span id="totalUsuarios">0</span>
+              </span>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="card-body">
+
+          <div id="alertaUsuarios"></div>
+
+          <div class="table-responsive">
+            <table class="table table-hover align-middle">
+              <thead class="table-light">
+                <tr>
+                  <th>ID</th>
+                  <th>Nombre</th>
+                  <th>Apellido</th>
+                  <th>Usuario</th>
+                  <th>Correo</th>
+                  <th>Teléfono</th>
+                  <th>Fecha registro</th>
+                </tr>
+              </thead>
+
+              <tbody id="tablaUsuarios">
+                <tr>
+                  <td colspan="7" class="text-center text-muted py-4">
+                    Cargando usuarios...
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+        </div>
+
+      </div>
+
+    </main>
+
+  </div>
+</div>
+
+<script>
+  const API_URL = "https://emotia-backend-6.onrender.com";
+
+  let usuariosGlobal = [];
+
+  document.addEventListener("DOMContentLoaded", () => {
+    cargarUsuarios();
+
+    document
+      .getElementById("buscarUsuario")
+      .addEventListener("input", filtrarUsuarios);
+  });
+
+  async function cargarUsuarios() {
+    const tabla = document.getElementById("tablaUsuarios");
+    const alerta = document.getElementById("alertaUsuarios");
+
+    tabla.innerHTML = `
+      <tr>
+        <td colspan="7" class="text-center text-muted py-4">
+          Cargando usuarios...
+        </td>
+      </tr>
+    `;
+
+    alerta.innerHTML = "";
+
+    try {
+      const response = await fetch(`${API_URL}/api/listar/usuarios`);
+
+      if (!response.ok) {
+        throw new Error("Error HTTP: " + response.status);
+      }
+
+      usuariosGlobal = await response.json();
+
+      renderUsuarios(usuariosGlobal);
+
+    } catch (error) {
+      console.error(error);
+
+      tabla.innerHTML = `
+        <tr>
+          <td colspan="7" class="text-center text-danger py-4">
+            No se pudieron cargar los usuarios
+          </td>
+        </tr>
+      `;
+
+      alerta.innerHTML = `
+        <div class="alert alert-danger">
+          Error al conectar con el backend.
+          Verifica la URL de Render y el endpoint
+          <strong>/api/admin/usuarios</strong>.
+        </div>
+      `;
+    }
+  }
+
+  function renderUsuarios(lista) {
+    const tabla = document.getElementById("tablaUsuarios");
+    const total = document.getElementById("totalUsuarios");
+
+    total.textContent = lista.length;
+
+    if (!lista || lista.length === 0) {
+      tabla.innerHTML = `
+        <tr>
+          <td colspan="7" class="text-center text-muted py-4">
+            No hay usuarios registrados
+          </td>
+        </tr>
+      `;
+      return;
+    }
+
+    let html = "";
+
+    lista.forEach(u => {
+      const id = u.idusuarios ?? u.idUsuarios ?? u.id_usuario ?? u.id ?? "";
+      const nombre = u.nombre ?? "";
+      const apellido = u.apellido ?? "";
+      const usuario = u.usuario ?? "";
+      const correo = u.correo ?? "";
+      const telefono = u.telefono ?? "";
+      const fecha = u.fechaRegistro ?? u.fecha_registro ?? "";
+
+      html += `
+        <tr>
+          <td>${id}</td>
+          <td>${nombre}</td>
+          <td>${apellido}</td>
+          <td>${usuario}</td>
+          <td>${correo}</td>
+          <td>${telefono}</td>
+          <td>${fecha}</td>
+        </tr>
+      `;
+    });
+
+    tabla.innerHTML = html;
+  }
+
+  function filtrarUsuarios() {
+    const texto = document.getElementById("buscarUsuario").value.toLowerCase();
+
+    const filtrados = usuariosGlobal.filter(u => {
+      return (
+        (u.nombre ?? "").toLowerCase().includes(texto) ||
+        (u.apellido ?? "").toLowerCase().includes(texto) ||
+        (u.usuario ?? "").toLowerCase().includes(texto) ||
+        (u.correo ?? "").toLowerCase().includes(texto) ||
+        (u.telefono ?? "").toLowerCase().includes(texto)
+      );
+    });
+
+    renderUsuarios(filtrados);
+  }
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

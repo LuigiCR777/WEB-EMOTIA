@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Emotia | Resultados</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+<style>
+
+body{
+    background:#f4f7fc;
+}
+
+.sidebar{
+    min-height:100vh;
+    background:linear-gradient(180deg,#4f46e5,#7c3aed);
+    color:white;
+}
+
+.sidebar a{
+    color:white;
+    text-decoration:none;
+    display:block;
+    padding:12px 20px;
+    margin-bottom:8px;
+    border-radius:10px;
+}
+
+.sidebar a:hover,
+.sidebar a.active{
+    background:rgba(255,255,255,.15);
+}
+
+.card-dashboard{
+    border:none;
+    border-radius:18px;
+    box-shadow:0 10px 20px rgba(0,0,0,.08);
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container-fluid">
+
+<div class="row">
+
+<div class="col-md-2 sidebar p-4">
+
+<h3 class="fw-bold mb-4">🧠 Emotia</h3>
+
+<a href="dashboard.html">
+<i class="bi bi-speedometer2"></i>
+Dashboard
+</a>
+
+<a href="usuarios.html">
+<i class="bi bi-people-fill"></i>
+Usuarios
+</a>
+
+<a href="resultados.html" class="active">
+<i class="bi bi-clipboard2-pulse-fill"></i>
+Resultados
+</a>
+
+<a href="analitica.html">
+<i class="bi bi-bar-chart-fill"></i>
+Analítica IA
+</a>
+
+<a href="reportes.html">
+<i class="bi bi-file-earmark-text-fill"></i>
+Reportes
+</a>
+
+</div>
+
+<div class="col-md-10 p-4">
+
+<h2 class="fw-bold mb-4">
+Resultados de Tests
+</h2>
+
+<div class="row mb-4">
+
+<div class="col-md-3">
+
+<div class="card card-dashboard">
+
+<div class="card-body">
+
+<h6>Total Resultados</h6>
+
+<h2 id="lblTotal">0</h2>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-md-3">
+
+<div class="card card-dashboard">
+
+<div class="card-body">
+
+<h6>PHQ-9</h6>
+
+<h2 id="lblPHQ">0</h2>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-md-3">
+
+<div class="card card-dashboard">
+
+<div class="card-body">
+
+<h6>GAD-7</h6>
+
+<h2 id="lblGAD">0</h2>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-md-3">
+
+<div class="card card-dashboard">
+
+<div class="card-body">
+
+<h6>DASS-21</h6>
+
+<h2 id="lblDASS">0</h2>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<div class="card-header bg-white">
+
+<div class="row">
+
+<div class="col-md-4">
+
+<input
+class="form-control"
+id="buscar"
+placeholder="Buscar usuario">
+
+</div>
+
+<div class="col-md-4">
+
+<select
+id="tipoTest"
+class="form-select">
+
+<option value="">Todos</option>
+
+<option>PHQ</option>
+
+<option>GAD</option>
+
+<option>DASS</option>
+
+</select>
+
+</div>
+
+<div class="col-md-4">
+
+<select
+id="nivel"
+class="form-select">
+
+<option value="">Todos</option>
+
+<option>Leve</option>
+
+<option>Moderado</option>
+
+<option>Alto</option>
+
+</select>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="card-body">
+
+<div class="table-responsive">
+
+<table class="table table-hover">
+
+<thead class="table-light">
+
+<tr>
+
+<th>ID</th>
+<th>Usuario</th>
+<th>Test</th>
+<th>Puntaje</th>
+<th>Nivel</th>
+<th>Fecha</th>
+<th></th>
+
+</tr>
+
+</thead>
+
+<tbody id="tablaResultados">
+
+<tr>
+
+<td colspan="7" class="text-center">
+
+Cargando...
+
+</td>
+
+</tr>
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<script src="js/resultados.js"></script>    
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
